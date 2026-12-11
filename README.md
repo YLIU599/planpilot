@@ -4,7 +4,7 @@ PlanPilot turns messy notes about tasks, deadlines, calendar events, availabilit
 
 Live demo: https://planpilot-407136000438.us-central1.run.app (start with **Quick examples**)
 
-The core idea: language understanding is useful for reading what people type, but calendar conflicts, deadlines and daily capacity are correctness problems. PlanPilot keeps those in deterministic code. A parser (rule-based, with optional Gemini parsing) builds a typed request; a scheduler places work blocks; an independent validator checks every hard constraint; an explainer and a replanner work on top of the validated plan.
+Scheduling and constraint checks are plain code; a language model is optional and only helps read the input. A parser (rule-based by default, Gemini optional) builds a typed request, a scheduler places work blocks, a separate validator checks every hard constraint, and an explainer and a replanner work on the validated plan.
 
 ## Architecture
 
@@ -43,7 +43,7 @@ All requests and responses are Pydantic models ([`app/schemas.py`](app/schemas.p
 | Earliest deadline first | 5/5 | 0 | 0 | 480 | 93.8 |
 | Naive equal split | 5/5 | 0 | 0 | 480 | 93.8 |
 
-How to read this: all three strategies run on the same deterministic scheduler and validator, so none of them produces conflicts or deadline violations; the 480 unscheduled minutes all come from the infeasible case, which is there to check that the system reports work it cannot fit instead of hiding it. The objective score is PlanPilot's own scoring function (urgency, preference fit, fragmentation), so the gap shows that its ranking improves the plan on that function, not an independent measure of plan quality. Details: [docs/EVALUATION.md](docs/EVALUATION.md).
+All three strategies use the same scheduler core and validator, so none of them produces conflicts or deadline violations. The 480 unscheduled minutes all come from the infeasible case, which checks that work that cannot fit is reported. The objective score is PlanPilot's own scoring function (urgency, preference fit, fragmentation): the higher score means its ranking does better on that function, and is not an independent measure of plan quality. Details: [docs/EVALUATION.md](docs/EVALUATION.md).
 
 ## Run locally
 
