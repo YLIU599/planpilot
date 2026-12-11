@@ -91,7 +91,7 @@ Every inferred estimate is labeled as system-generated with a confidence level a
 
 The web UI includes an optional assignment details text area. It is meant for short summaries of assignment instructions, deliverables, rubrics, problem counts, or page counts. It is not a file upload feature.
 
-PDF upload was intentionally deferred. For a class project, the safer design is to avoid storing, redistributing, or committing course PDFs. The MVP only extracts scheduling metadata from user-provided summaries.
+PDF upload was intentionally deferred. For a public demo, the safer design is to avoid storing, redistributing, or committing course PDFs. The MVP only extracts scheduling metadata from user-provided summaries.
 
 ### Progress update parsing
 
@@ -123,7 +123,7 @@ The parser deduplicates overlapping regex matches so `30 min` is not counted twi
 
 ## v8 UI and calendar-import polish
 
-- Removed course-specific title text from the main UI so the demo looks like a product rather than a class scaffold.
+- Removed scaffold title text from the main UI.
 - Added optional `.ics` calendar import. Users can export a Google Calendar / Apple Calendar `.ics` file and import it locally in the browser. The client converts VEVENT entries into fixed-event text lines; no OAuth or server-side file storage is required.
 - Added absolute-date fixed-event parsing on the backend so imported calendar rows such as `2026-05-04 10:10-11:25 IEOR class` block the correct date.
 - Reworked weekly schedule rendering with day-level totals, task-type color accents, duration labels, and clearer stage/block notes.

@@ -445,7 +445,7 @@ async function runEvaluation() {
     $('parsed').innerHTML = '';
     $('risks').innerHTML = '';
     if ($('assumptions')) $('assumptions').innerHTML = '';
-    renderList('rationale', ['Evaluation follows the course idea of converting product requirements into tests.', 'Baselines are earliest-deadline-first and naive equal split.'], 'info-item');
+    renderList('rationale', ['Product requirements are turned into repeatable test cases.', 'Baselines are earliest-deadline-first and naive equal split.'], 'info-item');
     renderList('validationSummary', ['✅ Evaluation run completed', `✅ PlanPilot score: ${pp.avg_objective_score ?? 'n/a'}`, `✅ Calendar conflicts: ${pp.total_calendar_conflicts ?? 'n/a'}`, `✅ Deadline violations: ${pp.total_deadline_violations ?? 'n/a'}`], 'check-item');
     renderList('replanChanges', [], 'change');
     $('debug').textContent = JSON.stringify(payload.aggregate, null, 2);

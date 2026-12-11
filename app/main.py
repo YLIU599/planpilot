@@ -34,7 +34,8 @@ def index() -> HTMLResponse:
         return HTMLResponse(f.read())
 
 
-@app.get("/healthz")
+@app.get("/health")
+@app.get("/healthz")  # kept for compatibility; Cloud Run does not forward paths ending in "z"
 def healthz() -> dict:
     return {
         "ok": True,

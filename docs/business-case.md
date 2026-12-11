@@ -58,7 +58,7 @@ Using Gemini 2.5 Flash as a representative low-cost model, the model cost is rou
 | Output tokens | 0.04M x $2.50 | $0.100 |
 | Model subtotal |  | about $0.15 |
 
-Infrastructure cost is also low at early scale. Cloud Run has a free tier for requests, CPU-seconds, and memory-seconds. At course-project or early pilot scale, PlanPilot should stay close to free-tier usage. To be conservative, I would budget about $0.10 per active user-month for Cloud Run, logs, storage, and network overhead.
+Infrastructure cost is also low at early scale. Cloud Run has a free tier for requests, CPU-seconds, and memory-seconds. At early pilot scale, PlanPilot should stay close to free-tier usage. To be conservative, I would budget about $0.10 per active user-month for Cloud Run, logs, storage, and network overhead.
 
 Estimated variable cost per active paid user-month:
 
