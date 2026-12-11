@@ -3,12 +3,14 @@ param(
   [string] $Region = "us-central1",
   [string] $Repo = "planpilot-repo",
   [string] $Service = "planpilot",
-  [string] $Model = "vertex_ai/gemini-2.5-flash"
+  [string] $Model = "vertex_ai/gemini-3.5-flash",
+  [string] $VertexLocation = "global",
+  [int] $MaxInstances = 2
 )
 
 $ErrorActionPreference = "Stop"
 
-$Image = "$Region-docker.pkg.dev/$ProjectId/$Repo/$Service:latest"
+$Image = "$Region-docker.pkg.dev/$ProjectId/$Repo/${Service}:latest"
 
 gcloud config set project $ProjectId
 
@@ -22,11 +24,14 @@ if ($LASTEXITCODE -ne 0) {
 
 gcloud builds submit --tag $Image
 
+# Model parsing is capped per instance (LLM_CALLS_PER_MINUTE, LLM_CALLS_PER_DAY in app/config.py);
+# over the cap the app uses the rule-based parser.
 gcloud run deploy $Service `
   --image $Image `
   --region $Region `
   --platform managed `
   --allow-unauthenticated `
-  --set-env-vars "VERTEX_PROJECT_ID=$ProjectId,VERTEX_LOCATION=$Region,MODEL=$Model,ENABLE_LLM_PARSING=false"
+  --max-instances $MaxInstances `
+  --set-env-vars "VERTEX_PROJECT_ID=$ProjectId,VERTEX_LOCATION=$VertexLocation,MODEL=$Model,ENABLE_LLM_PARSING=true"
 
 gcloud run services describe $Service --region $Region --format="value(status.url)"

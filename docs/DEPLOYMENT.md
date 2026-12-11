@@ -48,7 +48,7 @@ gcloud run deploy planpilot `
   --region us-central1 `
   --platform managed `
   --allow-unauthenticated `
-  --set-env-vars VERTEX_PROJECT_ID=YOUR_PROJECT_ID,VERTEX_LOCATION=us-central1,MODEL=vertex_ai/gemini-2.5-flash,ENABLE_LLM_PARSING=false
+  --set-env-vars VERTEX_PROJECT_ID=YOUR_PROJECT_ID,VERTEX_LOCATION=global,MODEL=vertex_ai/gemini-3.5-flash,ENABLE_LLM_PARSING=false
 ```
 
 After confirming Cloud Run service account has Vertex AI access, enable LLM parsing:
@@ -56,7 +56,7 @@ After confirming Cloud Run service account has Vertex AI access, enable LLM pars
 ```powershell
 gcloud run services update planpilot `
   --region us-central1 `
-  --set-env-vars VERTEX_PROJECT_ID=YOUR_PROJECT_ID,VERTEX_LOCATION=us-central1,MODEL=vertex_ai/gemini-2.5-flash,ENABLE_LLM_PARSING=true
+  --set-env-vars VERTEX_PROJECT_ID=YOUR_PROJECT_ID,VERTEX_LOCATION=global,MODEL=vertex_ai/gemini-3.5-flash,ENABLE_LLM_PARSING=true
 ```
 
 ## 6. Verify

@@ -7,7 +7,7 @@ The app can use Gemini through LiteLLM + Vertex AI. It also has deterministic fa
 Default model:
 
 ```text
-vertex_ai/gemini-2.5-flash
+vertex_ai/gemini-3.5-flash
 ```
 
 Environment variables:
@@ -17,6 +17,7 @@ VERTEX_PROJECT_ID
 VERTEX_LOCATION
 MODEL
 ENABLE_LLM_PARSING
+LLM_CALLS_PER_MINUTE, LLM_CALLS_PER_DAY (per-process caps; over a cap the rule-based parser runs)
 ```
 
 ## Why fallback parsing exists

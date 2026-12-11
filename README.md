@@ -54,7 +54,7 @@ uv run pytest
 uv run python -m app.evals.runner
 ```
 
-Optional Gemini parsing (Vertex AI through LiteLLM): authenticate with `gcloud auth application-default login`, then set `ENABLE_LLM_PARSING=true`, `VERTEX_PROJECT_ID=<project>`, `MODEL=<LiteLLM model string>`. If the model call fails, the app falls back to the rule-based parser. The public demo runs with the rule-based parser.
+Optional Gemini parsing (Vertex AI through LiteLLM): authenticate with `gcloud auth application-default login`, then set `ENABLE_LLM_PARSING=true`, `VERTEX_PROJECT_ID=<project>`, `MODEL=<LiteLLM model string>`. If the model call fails, the app falls back to the rule-based parser. The public demo uses Gemini parsing (`vertex_ai/gemini-3.5-flash`), which adds about 15 seconds per plan. Model calls are capped at 10 per minute and 200 per day per instance; over the cap the demo uses the rule-based parser. The response field `parser_mode` says which parser ran.
 
 ## API
 
